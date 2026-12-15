@@ -7,12 +7,12 @@ export function startGamepadNavigation(win, doc, onConnected, onBack) {
     frame = win.requestAnimationFrame(loop)
     const pad = Array.from(win.navigator.getGamepads?.() || []).find(p => p?.connected !== false && p)
     const present = Boolean(pad)
-    if (present !== connected) { connected = present; onConnected(present) }
+    if (present !== connected || (pad && padIdentity !== (String(pad.index)+":"+pad.id))) { connected = present; onConnected(present) }
     const identity = pad ? `${pad.index}:${pad.id}` : null
     if (identity !== padIdentity) {
       padIdentity = identity; confirmHeld = backHeld = true; lastDirection = 0
     }
-    if (!pad || doc.hidden || !doc.hasFocus()) {
+    if (!pad || doc.hidden || !doc.hasFocus() || doc.querySelector('[data-pad-check]')?.hasAttribute?.('data-pad-check')) {
       // Re-arm only after release in the foreground: held buttons are not new clicks.
       confirmHeld = backHeld = true; lastDirection = 0
       return
