@@ -26,3 +26,27 @@ test('library imports retain active selection and skip equivalent key order',()=
  assert.equal(merged.profiles.length,2);assert.equal(merged.activeId,original.activeId);assert.equal(activeProfile(merged).allowMicrophone,false);
  assert.deepEqual(validateLibrary(JSON.parse(JSON.stringify(merged))),merged);
 });
+
+test('repeated library import survives a name conflict, persistence and local edits',()=>{
+ const local=libraryFromProfile(), remote=libraryFromProfile({...DEFAULT_PROFILE,sensitivity:.01});
+ for(const source of [remote,updateActiveProfile(local,{...DEFAULT_PROFILE,sensitivity:.01})]){
+  const merged=mergeLibrary(local,source);
+  assert.equal(merged.profiles.length,2);
+  assert.equal(merged.profiles[1].profile.name,'Standard 2');
+  let copy=JSON.parse(JSON.stringify(merged));
+  for(let i=0;i<10;i++)copy=mergeLibrary(copy,source);
+  assert.deepEqual(copy,merged);
+  assert.equal(copy.activeId,local.activeId);
+ }
+ const separate=libraryFromProfile({...DEFAULT_PROFILE,name:'Deliberate duplicate'});
+ assert.equal(mergeLibrary(local,separate).profiles.length,2);
+});
+test('unique 60-unit names survive import and collision suffixes never split Unicode',()=>{
+ const name='A'.repeat(57)+'😀Z';
+ const local=libraryFromProfile(), incoming=libraryFromProfile({...DEFAULT_PROFILE,name});
+ const first=mergeLibrary(local,incoming);
+ assert.equal(first.profiles[1].profile.name,name);
+ const copy=addProfile(first,DEFAULT_PROFILE,name);
+ assert.equal(copy.profiles[2].profile.name,'A'.repeat(57)+' 2');
+ assert.deepEqual(mergeLibrary(first,incoming),first);
+});

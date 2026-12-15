@@ -22,15 +22,24 @@ export function libraryFromProfile(profile=DEFAULT_PROFILE){
 export function activeProfile(library){const checked=validateLibrary(library);return checked.profiles.find(row=>row.id===checked.activeId).profile;}
 export function selectProfile(library,id){return validateLibrary({...library,activeId:id});}
 export function updateActiveProfile(library,profile){return validateLibrary({...library,profiles:library.profiles.map(row=>row.id===library.activeId?{...row,profile}:row)});}
-export function addProfile(library,profile=DEFAULT_PROFILE,stem='New profile'){
+// The schema caps names at 60 UTF-16 units. Never split a surrogate pair.
+function profileName(stem, suffix=''){
+ const prefix=stem.slice(0,60-suffix.length).replace(/[\uD800-\uDBFF]$/,'');
+ return prefix.trimEnd()+suffix;
+}
+function appendProfile(library,profile,stem,importId){
  const checked=validateLibrary(library);if(checked.profiles.length===MAX_PROFILES)throw new Error('The library already contains 50 profiles');
  const names=new Set(checked.profiles.map(row=>nameKey(row.profile.name)));
- let name=stem.slice(0,54),counter=2;
- while(names.has(nameKey(name)))name=stem.slice(0,54)+' '+counter++;
- const id=crypto.randomUUID();return validateLibrary({...checked,activeId:id,profiles:[...checked.profiles,{id,profile:{...validateProfile(profile),name}}]});
+ let name=profileName(stem),counter=2;
+ while(names.has(nameKey(name)))name=profileName(stem,' '+counter++);
+ const id=importId&&!checked.profiles.some(row=>row.id===importId)?importId:crypto.randomUUID();
+ return validateLibrary({...checked,activeId:id,profiles:[...checked.profiles,{id,profile:{...validateProfile(profile),name}}]});
+}
+export function addProfile(library,profile=DEFAULT_PROFILE,stem='New profile'){
+ return appendProfile(library,profile,stem.trim());
 }
 export function copyProfile(library,suffix=' copy'){
- const profile=activeProfile(library);return addProfile(library,profile,profile.name.slice(0,Math.max(1,54-suffix.length))+suffix);
+ const profile=activeProfile(library);return addProfile(library,profile,profileName(profile.name,suffix));
 }
 export function removeProfile(library,id){
  const checked=validateLibrary(library);if(checked.profiles.length===1)throw new Error('Keep at least one profile');
@@ -40,8 +49,18 @@ export function removeProfile(library,id){
 export function mergeLibrary(library,incoming){
  let result=validateLibrary(library);const activeId=result.activeId;
  for(const row of validateLibrary(incoming).profiles){
-  if(result.profiles.some(existing=>JSON.stringify(existing.profile)===JSON.stringify(row.profile)))continue;
-  result=addProfile(result,row.profile,row.profile.name);
+  const sameSettings=existing=>JSON.stringify({...existing.profile,name:row.profile.name})===JSON.stringify(row.profile);
+  const sameId=result.profiles.find(existing=>existing.id===row.id);
+  if(sameId&&sameSettings(sameId))continue;
+  // A locally edited profile can share the source ID. Match its imported
+  // alternative by the generated name as well, without changing the schema.
+  const names=new Map(result.profiles.map(existing=>[nameKey(existing.profile.name),existing]));
+  let existing=names.get(nameKey(row.profile.name)),counter=2;
+  while(existing&&!sameSettings(existing)){
+   existing=names.get(nameKey(profileName(row.profile.name,' '+counter++)));
+  }
+  if(existing)continue;
+  result=appendProfile(result,row.profile,row.profile.name,row.id);
  }
  return selectProfile(result,activeId);
 }
