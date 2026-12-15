@@ -1,5 +1,9 @@
 # Changes
 
+## 1.4.0
+
+Added a quick saved-profile selector, a live gamepad monitor with navigation suspended while testing and an explicit Ko-fi support entry.
+
 ## 1.3.3
 
 A confirm or back button held while connecting a controller or switching back to X Play now waits for release. Returning to the window no longer opens or dismisses a dialog by accident. Desktop dependencies have also been updated.

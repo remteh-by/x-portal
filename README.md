@@ -1,10 +1,14 @@
-# X Play 1.3.3 preview
+# X Play 1.4.0 preview
 
-Independent Xbox Remote Play launcher for Apple Silicon macOS and Ubuntu ARM64. The **1.3.3 preview** ships with desktop launcher/profile regression checks; previous Switch Ubuntu checks apply to 1.3.0; Xbox gameplay acceptance remains pending. The ARM64 DMG is ad-hoc signed, not notarized. Public release 1.0.0 is retained as a historical version. See [actual releases](https://github.com/remteh-by/x-portal/releases) and the [site](https://remteh-by.github.io/x-portal/).
+Independent Xbox Remote Play launcher for Apple Silicon macOS and Ubuntu ARM64. The **1.4.0 preview** ships with desktop launcher/profile regression checks; previous Switch Ubuntu checks apply to 1.3.0; Xbox gameplay acceptance remains pending. The ARM64 DMG is ad-hoc signed, not notarized. Public release 1.0.0 is retained as a historical version. See [actual releases](https://github.com/remteh-by/x-portal/releases) and the [site](https://remteh-by.github.io/x-portal/).
 
-[Download 1.3.3 ARM64 DMG](https://github.com/remteh-by/x-portal/releases/download/v1.3.3/X-Play-1.3.3-arm64.dmg) · [Checksums and source](https://github.com/remteh-by/x-portal/releases/tag/v1.3.3)
+[Download 1.4.0 ARM64 DMG](https://github.com/remteh-by/x-portal/releases/download/v1.4.0/X-Play-1.4.0-arm64.dmg) · [Checksums and source](https://github.com/remteh-by/x-portal/releases/tag/v1.4.0)
 
-![Actual X Play 1.3.3 ARM64 package](docs/assets/app-1.3.3.png)
+![Previous X Play 1.3.3 ARM64 package](docs/assets/app-1.3.3.png)
+
+## What changed in 1.4.0
+
+Switch between saved profiles on the home screen. Open Test controller to see live button pressure and axis values. Navigation pauses during the check, so a button press cannot launch a game from this dialog. Use the mouse or Esc to close it. [Support RemTeh on Ko-fi](https://ko-fi.com/pavelzayats).
 
 ## What changed in 1.3.3
 
@@ -18,7 +22,7 @@ Only the configured Ko-fi page is offered, with working browser/native links. Pe
 
 A library of up to 50 named profiles: create, copy, select, edit, delete and import/export a complete library. Import requires review, including microphone behavior. Unsaved drafts survive Escape and closing until the user chooses. Existing controls-v1.json is preserved; unreadable library data is backed up before an explicit replacement. Each game window keeps its selected profile until it closes.
 
-[Ubuntu ARM64 ZIP](https://github.com/remteh-by/x-portal/releases/download/v1.3.3/X-Play-1.3.3-linux-arm64.zip) · [All packages and SHA-256](https://github.com/remteh-by/x-portal/releases/tag/v1.3.3)
+[Ubuntu ARM64 ZIP](https://github.com/remteh-by/x-portal/releases/download/v1.4.0/X-Play-1.4.0-linux-arm64.zip) · [All packages and SHA-256](https://github.com/remteh-by/x-portal/releases/tag/v1.4.0)
 
 ## Interface
 

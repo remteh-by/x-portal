@@ -15,3 +15,9 @@
 
 .bindings-details{border-top:1px solid #45574b;padding:16px 0 0;margin:18px 0}.bindings-details summary{cursor:pointer;color:#c2d2c6;line-height:1.6}.controls-actions .file-button{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:10px 14px;border:1px solid #778a7d;border-radius:8px;overflow:hidden;cursor:pointer}.controls-actions .file-button input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}.controls-actions .file-button:focus-within{outline:3px solid #d0ecb4;outline-offset:3px}
 .controls-modal label:has(input[type=checkbox]){justify-content:flex-start;gap:12px;align-items:center}.controls-actions{align-items:center;position:sticky;bottom:0;z-index:2;background:#171e1b;border-top:1px solid #45574b;padding-top:14px}.controls-actions button{min-height:44px;padding:10px 12px}.controls-modal .controls-actions .file-button{margin:0;padding:10px 12px}.controls-modal .controls-actions .file-button input{max-width:none;padding:0}
+
+.profile-picker{display:block;margin:12px 0;max-width:100%;padding:9px 12px;background:#172229;color:inherit;border:1px solid #50616a;border-radius:8px;font:inherit}
+.pad-readings{display:grid;grid-template-columns:repeat(auto-fill,minmax(94px,1fr));gap:6px}
+.pad-readings span{display:flex;justify-content:space-between;padding:9px;background:#233138;color:#b9c7cb;font-variant-numeric:tabular-nums;border-radius:8px;font-size:14px}
+.pad-readings [data-active=true]{background:#ace5c2;color:#10241b}
+[data-pad-check] p{overflow-wrap:anywhere}
